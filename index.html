@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Eden Pet Care — cuidado em dia, sem complicação. Escolhas seguras e práticas, entrega rápida e recompras fáceis para quem tem rotina corrida." />
+  <title>Eden Pet Care — cuidado em dia, sem complicação</title>
+
+  <style>
+    /* =========================================================
+      EDEN — LANDING PAGE (HTML único + CSS embutido)
+      Atualização: placeholders de imagem viraram ilustrações SVG inline (sem dependências externas).
+    ========================================================== */
+
+    :root{
+      --bg: #F6FBF8;
+      --surface: #FFFFFF;
+      --text: #0F1A17;
+      --muted: #4A5B55;
+      --line: #DDE8E3;
+
+      --teal: #1F8A7A;
+      --green: #1E8E3E;
+      --orange: #F08A24;
+
+      --shadow-1: 0 1px 2px rgba(0,0,0,.06);
+      --shadow-2: 0 6px 18px rgba(0,0,0,.08);
+
+      --radius: 18px;
+      --radius-lg: 22px;
+
+      --container: 1120px;
+
+      --s-1: 8px;
+      --s-2: 12px;
+      --s-3: 16px;
+      --s-4: 24px;
+      --s-5: 32px;
+      --s-6: 48px;
+      --s-7: 64px;
+    }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 25% 0%, rgba(31,138,122,.10), transparent 55%),
+                  radial-gradient(900px 520px at 90% 10%, rgba(240,138,36,.10), transparent 50%),
+                  var(--bg);
+      line-height: 1.5;
+    }
+
+    /* Acessibilidade: texto visualmente oculto (para descrever SVGs sem poluir o layout) */
+    .sr-only{
+      position:absolute !important;
+      width:1px; height:1px;
+      padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0);
+      white-space:nowrap; border:0;
+    }
+
+    .skip-link{
+      position: absolute;
+      left: -9999px;
+      top: var(--s-3);
+      background: var(--surface);
+      color: var(--text);
+      padding: var(--s-2) var(--s-3);
+      border-radius: 999px;
+      box-shadow: var(--shadow-2);
+      z-index: 9999;
+    }
+    .skip-link:focus{ left: var(--s-3); }
+
+    .container{
+      width: min(100%, calc(var(--container) + (var(--s-4) * 2)));
+      margin: 0 auto;
+      padding: 0 var(--s-4);
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246,251,248,.80);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(221,232,227,.75);
+    }
+    .topbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      padding: var(--s-3) 0;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      min-width: 160px;
+    }
+    .logo{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(31,138,122,.95), rgba(30,142,62,.92));
+      box-shadow: var(--shadow-1);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: .5px;
+      flex: 0 0 auto;
+    }
+    .brand-title{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.1;
+    }
+    .brand-title strong{ font-size: 14px; }
+    .brand-title span{ font-size: 12px; color: var(--muted); }
+
+    nav{
+      display: none;
+      gap: var(--s-3);
+      align-items: center;
+    }
+    nav a{
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 999px;
+    }
+    nav a:hover{ background: rgba(31,138,122,.10); color: var(--text); }
+
+    .top-cta{
+      display: flex;
+      gap: var(--s-2);
+      align-items: center;
+    }
+
+    .btn{
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, border-color .12s ease;
+      text-decoration: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:focus{
+      outline: 3px solid rgba(240,138,36,.45);
+      outline-offset: 2px;
+    }
+    .btn-primary{
+      background: var(--green);
+      color: #fff;
+      box-shadow: var(--shadow-1);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); box-shadow: var(--shadow-2); }
+    .btn-secondary{
+      background: rgba(31,138,122,.10);
+      color: var(--text);
+      border: 1px solid rgba(31,138,122,.25);
+    }
+    .btn-secondary:hover{ transform: translateY(-1px); box-shadow: var(--shadow-1); }
+
+    .chip{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(31,138,122,.10);
+      border: 1px solid rgba(31,138,122,.18);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    main{ padding: var(--s-5) 0 var(--s-7); }
+    section{ padding: var(--s-6) 0; }
+    .section-head{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: var(--s-4);
+    }
+    .kicker{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal);
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .section-head h2{
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -.2px;
+    }
+    .section-head p{
+      margin: 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    /* Hero */
+    .hero{ padding-top: var(--s-5); }
+    .hero-wrap{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+      align-items: stretch;
+    }
+    .hero-card{
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(221,232,227,.85);
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+    }
+    .hero-inner{
+      padding: var(--s-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+    .hero h1{
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: -.6px;
+    }
+    .highlight{
+      position: relative;
+      display: inline-block;
+      padding: 0 6px;
+    }
+    .highlight::before{
+      content:"";
+      position: absolute;
+      inset: 55% -6px -2px -6px;
+      background: rgba(240,138,36,.28);
+      border-radius: 10px;
+      transform: rotate(-1.2deg);
+      z-index: -1;
+    }
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 62ch;
+    }
+
+    .hero-bullets{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .bullet{
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(31,138,122,.08);
+      border: 1px solid rgba(31,138,122,.14);
+    }
+    .bullet .icon{
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(31,138,122,.14);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .bullet strong{
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .bullet span{
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-actions{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      align-items: stretch;
+    }
+    .microtrust{
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2);
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .microtrust .dot{
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(74,91,85,.5);
+    }
+
+    .hero-media{
+      border-top: 1px solid rgba(221,232,227,.85);
+      background: linear-gradient(135deg, rgba(31,138,122,.10), rgba(240,138,36,.10));
+      padding: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+
+    /* =========================================================
+      IMAGENS GENÉRICAS (SVG)
+      - Mantemos aspect-ratio para CLS zero
+      - SVGs são leves e sem filtros pesados
+    ========================================================== */
+
+    .img-frame{
+      border-radius: 20px;
+      border: 1px solid rgba(221,232,227,.9);
+      background:
+        radial-gradient(600px 260px at 20% 30%, rgba(255,255,255,.75), transparent 55%),
+        linear-gradient(135deg, rgba(31,138,122,.25), rgba(240,138,36,.20));
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+      display: block;
+    }
+    .img-frame svg{
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .trust-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2);
+      align-items: center;
+    }
+
+    .grid{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .card{
+      background: var(--surface);
+      border: 1px solid rgba(221,232,227,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{ transform: translateY(-1px); box-shadow: var(--shadow-2); }
+    .card-body{ padding: var(--s-4); }
+    .card h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-media{
+      padding: var(--s-3);
+      background: rgba(31,138,122,.06);
+      border-bottom: 1px solid rgba(221,232,227,.85);
+    }
+
+    /* “Mini imagens” (cards de benefícios) */
+    .mini-img{
+      border-radius: 16px;
+      border: 1px solid rgba(221,232,227,.85);
+      background: linear-gradient(135deg, rgba(31,138,122,.20), rgba(240,138,36,.14));
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: block;
+    }
+    .mini-img svg{ width: 100%; height: 100%; display:block; }
+
+    /* Prova social */
+    .reviews{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .review{
+      padding: var(--s-4);
+      border-radius: var(--radius);
+      border: 1px solid rgba(221,232,227,.9);
+      background: rgba(255,255,255,.82);
+      box-shadow: var(--shadow-1);
+    }
+    .review-top{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      margin-bottom: var(--s-2);
+    }
+    .stars{
+      display: inline-flex;
+      gap: 2px;
+      font-size: 14px;
+      color: var(--orange);
+      letter-spacing: 1px;
+    }
+    .review strong{ font-size: 14px; }
+    .review p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .review-meta{
+      margin-top: var(--s-2);
+      display: flex;
+      gap: var(--s-2);
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      align-items: center;
+    }
+
+    /* Como funciona */
+    .steps{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .step{
+      display: flex;
+      gap: var(--s-3);
+      align-items: flex-start;
+      padding: var(--s-4);
+      border-radius: var(--radius);
+      background: rgba(31,138,122,.06);
+      border: 1px solid rgba(31,138,122,.14);
+    }
+    .step-num{
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: rgba(31,138,122,.16);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--teal);
+      flex: 0 0 auto;
+    }
+    .step h3{ margin: 0 0 6px; font-size: 16px; }
+    .step p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+    .badge-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2);
+    }
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(240,138,36,.10);
+      border: 1px solid rgba(240,138,36,.20);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Planos */
+    .plans{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .plan{
+      padding: var(--s-4);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(221,232,227,.9);
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .plan.featured{
+      border-color: rgba(30,142,62,.35);
+      box-shadow: var(--shadow-2);
+    }
+    .ribbon{
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(30,142,62,.12);
+      border: 1px solid rgba(30,142,62,.22);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+    .plan h3{ margin: 0 0 6px; font-size: 18px; }
+    .price{
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: var(--s-2) 0 var(--s-2);
+    }
+    .price strong{
+      font-size: 28px;
+      letter-spacing: -.6px;
+    }
+    .price span{
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .plan ul{
+      margin: var(--s-3) 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .li{
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .li svg{ flex: 0 0 auto; margin-top: 2px; }
+
+    /* FAQ */
+    .faq{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    details{
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(221,232,227,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+    }
+    summary{
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+    summary::-webkit-details-marker{ display: none; }
+    .chev{
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(31,138,122,.10);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    details[open] .chev{ background: rgba(240,138,36,.12); }
+    .faq-body{
+      padding: 0 16px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(240,138,36,.10);
+      border: 1px solid rgba(240,138,36,.20);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Garantias */
+    .policies{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    .policy{
+      display: flex;
+      gap: var(--s-3);
+      align-items: flex-start;
+      padding: var(--s-4);
+      border-radius: var(--radius);
+      background: rgba(31,138,122,.06);
+      border: 1px solid rgba(31,138,122,.14);
+    }
+    .policy h3{ margin: 0 0 6px; font-size: 16px; }
+    .policy p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Form */
+    .form-wrap{
+      background: var(--surface);
+      border: 1px solid rgba(221,232,227,.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-2);
+      overflow: hidden;
+    }
+    .form-head{
+      padding: var(--s-4);
+      background: linear-gradient(135deg, rgba(31,138,122,.10), rgba(240,138,36,.08));
+      border-bottom: 1px solid rgba(221,232,227,.85);
+    }
+    .form-head h2{
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: -.2px;
+    }
+    .form-head p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+    form{
+      padding: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+    .field-row{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    label{
+      font-weight: 800;
+      font-size: 13px;
+    }
+    input, select, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(221,232,227,.95);
+      background: #fff;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(31,138,122,.45);
+      box-shadow: 0 0 0 4px rgba(31,138,122,.12);
+    }
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .plan-choices{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    .choice{
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(221,232,227,.9);
+      background: rgba(246,251,248,.75);
+    }
+    .choice input{ width: 18px; height: 18px; margin-top: 2px; }
+    .choice strong{ display: block; font-size: 14px; }
+    .choice span{ display: block; font-size: 13px; color: var(--muted); }
+
+    .consent{
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(31,138,122,.06);
+      border: 1px solid rgba(31,138,122,.14);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .consent input{ width: 18px; height: 18px; margin-top: 2px; }
+
+    .form-actions{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      margin-top: var(--s-2);
+    }
+    .safe-line{
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2);
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .safe-line .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(31,138,122,.10);
+      border: 1px solid rgba(31,138,122,.18);
+      white-space: nowrap;
+    }
+
+    /* CTA final */
+    .final-cta{
+      background: linear-gradient(135deg, rgba(31,138,122,.12), rgba(240,138,36,.10));
+      border: 1px solid rgba(221,232,227,.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-1);
+      padding: var(--s-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+      align-items: flex-start;
+    }
+    .final-cta h2{ margin: 0; font-size: 22px; }
+    .final-cta p{ margin: 0; color: var(--muted); max-width: 70ch; }
+
+    /* Rodapé */
+    footer{
+      border-top: 1px solid rgba(221,232,227,.9);
+      background: rgba(255,255,255,.70);
+      padding: var(--s-6) 0;
+    }
+    .footer-grid{
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+    .footer-grid h3{ margin: 0 0 8px; font-size: 14px; }
+    .footer-grid p, .footer-grid a{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .footer-grid a:hover{ color: var(--text); text-decoration: underline; }
+
+    /* Barra fixa no mobile */
+    .mobile-bar{
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 10px;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(221,232,227,.85);
+    }
+    .mobile-bar .inner{
+      display: flex;
+      gap: var(--s-2);
+      align-items: center;
+      justify-content: space-between;
+      width: min(100%, calc(var(--container) + (var(--s-4) * 2)));
+      margin: 0 auto;
+      padding: 0 var(--s-4);
+    }
+    .spacer{ height: 76px; }
+
+    .below-fold{
+      content-visibility: auto;
+      contain-intrinsic-size: 900px;
+    }
+
+    @media (min-width: 768px){
+      nav{ display: inline-flex; }
+
+      .hero-wrap{ flex-direction: row; align-items: stretch; }
+      .hero-card{ display: flex; width: 100%; }
+      .hero-inner{ width: 56%; padding: var(--s-6); }
+      .hero-media{
+        width: 44%;
+        border-top: 0;
+        border-left: 1px solid rgba(221,232,227,.85);
+        padding: var(--s-5);
+        justify-content: center;
+      }
+      .hero h1{ font-size: 42px; }
+
+      .hero-actions{ flex-direction: row; align-items: center; justify-content: flex-start; }
+
+      .grid{ flex-direction: row; flex-wrap: wrap; }
+      .grid > .card{ width: calc(50% - (var(--s-3) / 2)); }
+
+      .reviews{ flex-direction: row; }
+      .reviews .review{ width: calc(33.333% - (var(--s-3) * 2 / 3)); }
+
+      .steps{ flex-direction: row; }
+      .steps .step{ width: calc(33.333% - (var(--s-3) * 2 / 3)); }
+
+      .plans{ flex-direction: row; }
+      .plans .plan{ width: calc(50% - (var(--s-3) / 2)); }
+
+      .footer-grid{ flex-direction: row; flex-wrap: wrap; }
+      .footer-grid > div{ width: calc(33.333% - (var(--s-4) * 2 / 3)); }
+
+      .mobile-bar{ display: none; }
+      .spacer{ display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================
+    SVG SYMBOLS (IMAGENS GENÉRICAS)
+    - Reutilizáveis com <use href="#...">
+    - Tudo inline (zero requisições externas)
+  ========================================================== -->
+  <svg width="0" height="0" style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true" focusable="false">
+    <!-- Paleta via variáveis: usamos fills simples para manter leve -->
+    <symbol id="img-hero-tutor-pet" viewBox="0 0 800 550">
+      <rect x="0" y="0" width="800" height="550" rx="26" fill="rgba(255,255,255,.45)"/>
+      <!-- “janela” / fundo -->
+      <rect x="60" y="80" width="280" height="170" rx="18" fill="rgba(31,138,122,.14)"/>
+      <rect x="80" y="100" width="240" height="130" rx="14" fill="rgba(255,255,255,.55)"/>
+      <circle cx="140" cy="165" r="34" fill="rgba(240,138,36,.22)"/>
+      <circle cx="240" cy="150" r="22" fill="rgba(31,138,122,.18)"/>
+
+      <!-- Tutor(a) (simples e amigável) -->
+      <circle cx="460" cy="190" r="52" fill="rgba(240,138,36,.20)"/>
+      <rect x="395" y="245" width="210" height="150" rx="44" fill="rgba(31,138,122,.18)"/>
+      <rect x="420" y="275" width="160" height="110" rx="36" fill="rgba(255,255,255,.50)"/>
+      <!-- braço -->
+      <rect x="540" y="300" width="140" height="40" rx="20" fill="rgba(31,138,122,.18)"/>
+
+      <!-- Pet (cão) -->
+      <ellipse cx="620" cy="385" rx="88" ry="60" fill="rgba(240,138,36,.20)"/>
+      <circle cx="680" cy="355" r="34" fill="rgba(240,138,36,.22)"/>
+      <circle cx="695" cy="350" r="6" fill="rgba(15,26,23,.55)"/>
+      <circle cx="668" cy="350" r="6" fill="rgba(15,26,23,.55)"/>
+      <path d="M670 368c10 10 22 10 32 0" fill="none" stroke="rgba(15,26,23,.45)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M660 332c-18-12-28-10-40 8" fill="none" stroke="rgba(240,138,36,.35)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M704 332c18-12 28-10 40 8" fill="none" stroke="rgba(240,138,36,.35)" stroke-width="10" stroke-linecap="round"/>
+
+      <!-- Pet (gato) menor -->
+      <circle cx="410" cy="390" r="34" fill="rgba(31,138,122,.20)"/>
+      <path d="M386 372l10-18l12 12" fill="rgba(31,138,122,.24)"/>
+      <path d="M434 372l-10-18l-12 12" fill="rgba(31,138,122,.24)"/>
+      <circle cx="402" cy="390" r="5" fill="rgba(15,26,23,.45)"/>
+      <circle cx="418" cy="390" r="5" fill="rgba(15,26,23,.45)"/>
+      <path d="M404 405c6 6 12 6 18 0" fill="none" stroke="rgba(15,26,23,.35)" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Produtos Eden (caixinhas) -->
+      <rect x="90" y="320" width="120" height="160" rx="18" fill="rgba(255,255,255,.65)" stroke="rgba(221,232,227,.9)" stroke-width="3"/>
+      <rect x="225" y="350" width="120" height="130" rx="18" fill="rgba(255,255,255,.65)" stroke="rgba(221,232,227,.9)" stroke-width="3"/>
+      <rect x="120" y="350" width="60" height="16" rx="8" fill="rgba(31,138,122,.35)"/>
+      <rect x="255" y="375" width="60" height="16" rx="8" fill="rgba(240,138,36,.35)"/>
+      <circle cx="150" cy="410" r="22" fill="rgba(31,138,122,.18)"/>
+      <path d="M145 412c8 8 14 8 22 0" fill="none" stroke="rgba(15,26,23,.35)" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- “chão” -->
+      <rect x="60" y="470" width="680" height="18" rx="9" fill="rgba(74,91,85,.18)"/>
+    </symbol>
+
+    <symbol id="img-kit-higiene" viewBox="0 0 640 360">
+      <rect x="0" y="0" width="640" height="360" rx="22" fill="rgba(255,255,255,.50)"/>
+      <!-- bancada -->
+      <rect x="60" y="255" width="520" height="24" rx="12" fill="rgba(74,91,85,.16)"/>
+      <!-- frasco 1 -->
+      <rect x="150" y="120" width="90" height="140" rx="18" fill="rgba(31,138,122,.18)"/>
+      <rect x="168" y="92" width="54" height="34" rx="10" fill="rgba(31,138,122,.24)"/>
+      <rect x="165" y="170" width="60" height="16" rx="8" fill="rgba(255,255,255,.55)"/>
+      <!-- frasco 2 -->
+      <rect x="270" y="140" width="95" height="120" rx="18" fill="rgba(240,138,36,.18)"/>
+      <rect x="290" y="112" width="55" height="34" rx="10" fill="rgba(240,138,36,.22)"/>
+      <rect x="287" y="185" width="61" height="16" rx="8" fill="rgba(255,255,255,.55)"/>
+      <!-- pote -->
+      <rect x="395" y="170" width="120" height="90" rx="18" fill="rgba(31,138,122,.14)"/>
+      <rect x="395" y="150" width="120" height="30" rx="14" fill="rgba(31,138,122,.22)"/>
+      <rect x="420" y="205" width="70" height="16" rx="8" fill="rgba(255,255,255,.55)"/>
+      <!-- ícone de pata -->
+      <circle cx="90" cy="120" r="26" fill="rgba(31,138,122,.16)"/>
+      <circle cx="78" cy="112" r="6" fill="rgba(31,138,122,.25)"/>
+      <circle cx="90" cy="105" r="6" fill="rgba(31,138,122,.25)"/>
+      <circle cx="102" cy="112" r="6" fill="rgba(31,138,122,.25)"/>
+      <circle cx="90" cy="125" r="9" fill="rgba(31,138,122,.25)"/>
+    </symbol>
+
+    <symbol id="img-rotulo-checklist" viewBox="0 0 640 360">
+      <rect x="0" y="0" width="640" height="360" rx="22" fill="rgba(255,255,255,.50)"/>
+      <!-- etiqueta -->
+      <rect x="90" y="70" width="210" height="260" rx="22" fill="rgba(240,138,36,.14)" stroke="rgba(240,138,36,.18)" stroke-width="4"/>
+      <circle cx="190" cy="105" r="18" fill="rgba(255,255,255,.55)"/>
+      <rect x="120" y="145" width="150" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+      <rect x="120" y="175" width="120" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+      <rect x="120" y="205" width="160" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+
+      <!-- checklist -->
+      <rect x="330" y="90" width="220" height="240" rx="22" fill="rgba(31,138,122,.14)" stroke="rgba(31,138,122,.18)" stroke-width="4"/>
+      <rect x="360" y="130" width="160" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+      <rect x="360" y="175" width="160" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+      <rect x="360" y="220" width="160" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+
+      <!-- checks -->
+      <circle cx="345" cy="137" r="14" fill="rgba(31,138,122,.22)"/>
+      <path d="M339 137l4 4l8-9" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="345" cy="182" r="14" fill="rgba(31,138,122,.22)"/>
+      <path d="M339 182l4 4l8-9" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="345" cy="227" r="14" fill="rgba(31,138,122,.22)"/>
+      <path d="M339 227l4 4l8-9" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- ícone “info claro” -->
+      <circle cx="560" cy="70" r="26" fill="rgba(74,91,85,.12)"/>
+      <path d="M560 60v4" stroke="rgba(15,26,23,.35)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M560 72v18" stroke="rgba(15,26,23,.35)" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="img-caixa-relogio" viewBox="0 0 640 360">
+      <rect x="0" y="0" width="640" height="360" rx="22" fill="rgba(255,255,255,.50)"/>
+      <!-- caixa -->
+      <rect x="120" y="120" width="220" height="170" rx="22" fill="rgba(240,138,36,.16)" stroke="rgba(240,138,36,.22)" stroke-width="4"/>
+      <path d="M120 165h220" stroke="rgba(240,138,36,.28)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="170" y="155" width="120" height="18" rx="9" fill="rgba(255,255,255,.55)"/>
+
+      <!-- caminhão simples -->
+      <rect x="360" y="185" width="190" height="80" rx="18" fill="rgba(31,138,122,.16)" stroke="rgba(31,138,122,.18)" stroke-width="4"/>
+      <rect x="510" y="160" width="70" height="65" rx="14" fill="rgba(31,138,122,.18)" stroke="rgba(31,138,122,.18)" stroke-width="4"/>
+      <circle cx="410" cy="275" r="18" fill="rgba(74,91,85,.25)"/>
+      <circle cx="525" cy="275" r="18" fill="rgba(74,91,85,.25)"/>
+
+      <!-- relógio (prazo) -->
+      <circle cx="520" cy="95" r="46" fill="rgba(31,138,122,.12)" stroke="rgba(31,138,122,.18)" stroke-width="4"/>
+      <path d="M520 95V70" stroke="rgba(15,26,23,.35)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M520 95l18 10" stroke="rgba(15,26,23,.35)" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- linha chão -->
+      <rect x="80" y="305" width="480" height="18" rx="9" fill="rgba(74,91,85,.16)"/>
+    </symbol>
+
+    <symbol id="img-assinatura-calendario" viewBox="0 0 640 360">
+      <rect x="0" y="0" width="640" height="360" rx="22" fill="rgba(255,255,255,.50)"/>
+      <!-- calendário -->
+      <rect x="120" y="90" width="260" height="220" rx="22" fill="rgba(31,138,122,.14)" stroke="rgba(31,138,122,.18)" stroke-width="4"/>
+      <rect x="120" y="90" width="260" height="56" rx="22" fill="rgba(31,138,122,.20)"/>
+      <rect x="165" y="70" width="22" height="44" rx="11" fill="rgba(240,138,36,.22)"/>
+      <rect x="305" y="70" width="22" height="44" rx="11" fill="rgba(240,138,36,.22)"/>
+      <!-- “dias” -->
+      <g fill="rgba(255,255,255,.55)">
+        <rect x="150" y="165" width="42" height="26" rx="10"/>
+        <rect x="205" y="165" width="42" height="26" rx="10"/>
+        <rect x="260" y="165" width="42" height="26" rx="10"/>
+        <rect x="315" y="165" width="42" height="26" rx="10"/>
+        <rect x="150" y="205" width="42" height="26" rx="10"/>
+        <rect x="205" y="205" width="42" height="26" rx="10"/>
+        <rect x="260" y="205" width="42" height="26" rx="10"/>
+        <rect x="315" y="205" width="42" height="26" rx="10"/>
+      </g>
+      <!-- “repetição” -->
+      <circle cx="480" cy="190" r="80" fill="rgba(240,138,36,.14)" stroke="rgba(240,138,36,.20)" stroke-width="4"/>
+      <path d="M510 160c-16-18-40-24-64-16c-24 8-40 30-40 56" fill="none" stroke="rgba(15,26,23,.30)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M450 256c16 18 40 24 64 16c24-8 40-30 40-56" fill="none" stroke="rgba(15,26,23,.30)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M506 160l20 0l-8-14" fill="none" stroke="rgba(15,26,23,.30)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M454 256l-20 0l8 14" fill="none" stroke="rgba(15,26,23,.30)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- “genérico” extra (caso você crie novos blocos de imagem depois) -->
+    <symbol id="img-vet-selo" viewBox="0 0 640 360">
+      <rect x="0" y="0" width="640" height="360" rx="22" fill="rgba(255,255,255,.50)"/>
+      <!-- “vet” -->
+      <circle cx="220" cy="150" r="46" fill="rgba(240,138,36,.18)"/>
+      <rect x="160" y="195" width="200" height="120" rx="44" fill="rgba(31,138,122,.16)"/>
+      <rect x="190" y="220" width="140" height="80" rx="34" fill="rgba(255,255,255,.55)"/>
+      <!-- cruz -->
+      <rect x="420" y="110" width="160" height="160" rx="28" fill="rgba(31,138,122,.14)" stroke="rgba(31,138,122,.18)" stroke-width="4"/>
+      <rect x="490" y="140" width="20" height="100" rx="10" fill="rgba(31,138,122,.25)"/>
+      <rect x="450" y="180" width="100" height="20" rx="10" fill="rgba(31,138,122,.25)"/>
+      <!-- selo -->
+      <circle cx="520" cy="290" r="44" fill="rgba(240,138,36,.14)" stroke="rgba(240,138,36,.20)" stroke-width="4"/>
+      <path d="M500 290l14 14l26-30" fill="none" stroke="rgba(15,26,23,.30)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container">
+      <div class="topbar" role="navigation" aria-label="Navegação principal">
+        <div class="brand" aria-label="Marca Eden">
+          <div class="logo" aria-hidden="true">E</div>
+          <div class="brand-title">
+            <strong>Eden — Pet Care</strong>
+            <span>Cuidado em dia, sem complicação</span>
+          </div>
+        </div>
+
+        <nav aria-label="Seções da página">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#reviews">Avaliações</a>
+          <a href="#planos">Planos</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="top-cta">
+          <span class="chip" title="Microcopy editável">
+            <span aria-hidden="true">⏱️</span>
+            <span>Entrega rápida (placeholder)</span>
+          </span>
+          <a class="btn btn-primary" href="#conversao" data-scroll>
+            Receba agora
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1) HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-wrap">
+          <article class="hero-card" aria-label="Seção principal">
+            <div class="hero-inner">
+              <div>
+                <div class="kicker">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 2l7 4v6c0 5-3 9-7 10c-4-1-7-5-7-10V6l7-4zm-1 14l6-6l-1.4-1.4L11 13.2L8.4 10.6L7 12l4 4z"/>
+                  </svg>
+                  <span>Segurança + praticidade</span>
+                </div>
+
+                <h1>
+                  <span class="highlight">Cuide antes</span> de virar problema
+                </h1>
+
+                <p>
+                  Rotina corrida? Mantenha os cuidados do seu pet em dia com escolhas seguras e práticas.
+                  <strong>Receba em casa</strong> e não fique sem o essencial.
+                </p>
+              </div>
+
+              <ul class="hero-bullets" aria-label="Principais benefícios">
+                <li class="bullet">
+                  <div class="icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Escolha segura em minutos</strong>
+                    <span>Curadoria por necessidades comuns (sensibilidade, higiene, prevenção) — sem excesso de opções.</span>
+                  </div>
+                </li>
+
+                <li class="bullet">
+                  <div class="icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M12 8V4l-8 8l8 8v-4h8V8z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Recompra fácil</strong>
+                    <span>Com um clique você repete o pedido (e pode escolher assinatura para não ficar sem).</span>
+                  </div>
+                </li>
+
+                <li class="bullet">
+                  <div class="icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M20 8h-3V4H3v13h2v3h16V8zm-5 0H5V6h10v2zm4 10H7v-8h12v8z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Entrega rápida (placeholder)</strong>
+                    <span>Prazo e frete sempre claros antes de finalizar. Edite conforme sua logística real.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="hero-actions" aria-label="Ações principais">
+                <a class="btn btn-primary" href="#conversao" data-plan="avulso" data-scroll>
+                  Receba agora <span aria-hidden="true">→</span>
+                </a>
+
+                <a class="btn btn-secondary" href="#conversao" data-plan="assinatura" data-scroll>
+                  Assinar reposição <span aria-hidden="true">↻</span>
+                </a>
+              </div>
+
+              <div class="microtrust" aria-label="Sinais de confiança e transparência">
+                <span class="chip"><span aria-hidden="true">🛡️</span><span>Transparência primeiro</span></span>
+                <span class="dot" aria-hidden="true"></span>
+                <span>Políticas claras</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span>Suporte humano (placeholder)</span>
+              </div>
+            </div>
+
+            <aside class="hero-media" aria-label="Imagem e sinais visuais de confiança">
+              <!-- IMAGEM REAL (SVG) do tutor(a) com pet + produtos -->
+              <figure class="img-frame" role="img" aria-label="Ilustração genérica: tutor(a) com pet em casa e produtos Eden" style="aspect-ratio: 16 / 11;">
+                <svg viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <use href="#img-hero-tutor-pet"></use>
+                </svg>
+                <figcaption class="sr-only">Tutor(a) com cão e gato em um ambiente claro, com produtos ao lado.</figcaption>
+              </figure>
+
+              <div class="trust-row" aria-label="Selos de confiança (placeholders editáveis)">
+                <span class="chip" title="Use apenas se houver evidência real">
+                  <span aria-hidden="true">👩‍⚕️</span>
+                  <span>“Aprovado por veterinários” (placeholder)</span>
+                </span>
+                <span class="chip"><span aria-hidden="true">✅</span><span>Seleção segura</span></span>
+                <span class="chip"><span aria-hidden="true">❤️</span><span>Pets tratados como família</span></span>
+              </div>
+            </aside>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) BENEFÍCIOS -->
+    <section id="beneficios" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 21s-7-4.4-7-11a4 4 0 0 1 7-2a4 4 0 0 1 7 2c0 6.6-7 11-7 11z"/>
+            </svg>
+            <span>Benefícios que cabem na sua rotina</span>
+          </div>
+          <h2>Mais paz mental, menos “e se eu errar?”</h2>
+          <p>
+            Aqui a ideia é simples: você resolve o essencial do cuidado do seu pet com clareza e confiança,
+            sem perder tempo comparando dezenas de opções.
+          </p>
+        </div>
+
+        <div class="grid" role="list" aria-label="Cards de benefícios">
+          <article class="card" role="listitem">
+            <div class="card-media">
+              <!-- IMAGEM REAL (SVG): kit de higiene -->
+              <figure class="mini-img" role="img" aria-label="Ilustração genérica: kit pronto de higiene">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <use href="#img-kit-higiene"></use>
+                </svg>
+                <figcaption class="sr-only">Kit com frascos e pote, sugerindo higiene e cuidado diário.</figcaption>
+              </figure>
+            </div>
+            <div class="card-body">
+              <h3>Kits prontos por necessidade</h3>
+              <p>Escolha rápido: sensibilidade, higiene, prevenção e reposição. Menos dúvida, mais segurança.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="card-media">
+              <!-- IMAGEM REAL (SVG): rótulo claro / checklist -->
+              <figure class="mini-img" role="img" aria-label="Ilustração genérica: rótulo claro e checklist">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <use href="#img-rotulo-checklist"></use>
+                </svg>
+                <figcaption class="sr-only">Etiqueta e checklist com itens marcados, sugerindo transparência.</figcaption>
+              </figure>
+            </div>
+            <div class="card-body">
+              <h3>Transparência que dá confiança</h3>
+              <p>Informação clara e objetiva (sem promessas “mágicas”). O que importa aparece primeiro.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="card-media">
+              <!-- IMAGEM REAL (SVG): caixa chegando / relógio -->
+              <figure class="mini-img" role="img" aria-label="Ilustração genérica: entrega com caixa e relógio">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <use href="#img-caixa-relogio"></use>
+                </svg>
+                <figcaption class="sr-only">Caixa, caminhão e relógio, sugerindo entrega rápida.</figcaption>
+              </figure>
+            </div>
+            <div class="card-body">
+              <h3>Entrega rápida (placeholder)</h3>
+              <p>Prazo e frete visíveis antes de finalizar — porque ficar sem o essencial não dá.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="card-media">
+              <!-- IMAGEM REAL (SVG): assinatura / calendário -->
+              <figure class="mini-img" role="img" aria-label="Ilustração genérica: assinatura e calendário">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <use href="#img-assinatura-calendario"></use>
+                </svg>
+                <figcaption class="sr-only">Calendário com setas de repetição, sugerindo reposição recorrente.</figcaption>
+              </figure>
+            </div>
+            <div class="card-body">
+              <h3>Recompra e assinatura sem fricção</h3>
+              <p>Repita pedidos em 1 clique ou programe reposição. Você controla quando e como.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) PROVA SOCIAL -->
+    <section id="reviews" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 17.3l-6.2 3.7l1.7-7.1L2 9.2l7.2-.6L12 2l2.8 6.6l7.2.6l-5.5 4.7l1.7 7.1z"/>
+            </svg>
+            <span>Prova social</span>
+          </div>
+          <h2>Quem tem rotina corrida aprova</h2>
+          <p>
+            Exemplo de avaliações realistas (edite números/claims para refletir dados reais).
+            Para CRO: destaque “segurança na escolha” e “não ficar sem”.
+          </p>
+        </div>
+
+        <div class="reviews" aria-label="Avaliações de clientes">
+          <figure class="review">
+            <div class="review-top">
+              <div>
+                <strong>“Facilitou MUITO minha vida.”</strong>
+                <div class="review-meta">
+                  <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                  <span aria-hidden="true">•</span>
+                  <span>Camila, 34</span>
+                </div>
+              </div>
+              <span class="chip"><span aria-hidden="true">🐶</span><span>1 cão</span></span>
+            </div>
+            <p>
+              Eu ficava insegura por causa de alergia. Aqui achei um kit certeiro e o site é bem claro.
+              A recompra é rápida e eu não fico sem.
+            </p>
+          </figure>
+
+          <figure class="review">
+            <div class="review-top">
+              <div>
+                <strong>“Transparente, sem enrolação.”</strong>
+                <div class="review-meta">
+                  <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+                  <span aria-hidden="true">•</span>
+                  <span>Rafael, 31</span>
+                </div>
+              </div>
+              <span class="chip"><span aria-hidden="true">🐱</span><span>2 gatos</span></span>
+            </div>
+            <p>
+              Eu odiava ficar comparando produtos. Aqui dá pra entender rápido e decidir com confiança.
+              E a entrega (placeholder) ajudou muito.
+            </p>
+          </figure>
+
+          <figure class="review">
+            <div class="review-top">
+              <div>
+                <strong>“Assinatura = paz mental.”</strong>
+                <div class="review-meta">
+                  <span class="stars" aria-label="4 de 5 estrelas">★★★★☆</span>
+                  <span aria-hidden="true">•</span>
+                  <span>Bruna, 38</span>
+                </div>
+              </div>
+              <span class="chip"><span aria-hidden="true">↻</span><span>Assinante</span></span>
+            </div>
+            <p>
+              Eu sempre esquecia de repor. Agora fica programado e eu ajusto quando preciso.
+              Cancelamento fácil (placeholder) também conta.
+            </p>
+          </figure>
+        </div>
+
+        <div class="note" role="note" aria-label="Observação de compliance">
+          <strong>Compliance:</strong> se você quiser usar “aprovado por veterinários” ou números específicos (ex.: “+10.000 clientes”),
+          deixe como <em>placeholder</em> e só publique se tiver evidência real.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) COMO FUNCIONA -->
+    <section id="como-funciona" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+            </svg>
+            <span>Como funciona</span>
+          </div>
+          <h2>3 passos simples (sem surpresas no final)</h2>
+          <p>
+            Para reduzir fricção: deixe frete/prazo claros e mantenha o checkout curto.
+            Aqui mostramos um fluxo que dá “clareza e controle”.
+          </p>
+        </div>
+
+        <div class="steps" aria-label="Passos do processo">
+          <div class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div>
+              <h3>Escolha o cuidado</h3>
+              <p>Selecione a necessidade (higiene, prevenção, sensibilidade) ou pegue um kit pronto.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div>
+              <h3>Veja frete e prazo antes</h3>
+              <p>Simule o envio com seu CEP (placeholder). Transparência para decidir sem ansiedade.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div>
+              <h3>Receba e recompre fácil</h3>
+              <p>Compre avulso ou assine reposição. Ajuste, pause ou cancele (placeholder) quando quiser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) OFERTA E DIFERENCIAIS -->
+    <section id="diferenciais" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 2l4 8l8 1l-6 6l2 9l-8-4l-8 4l2-9l-6-6l8-1z"/>
+            </svg>
+            <span>Oferta e diferenciais</span>
+          </div>
+          <h2>O essencial do cuidado, do jeito mais simples</h2>
+          <p>
+            Reforce por que a Eden existe: reduzir dúvida, reduzir risco percebido e poupar tempo.
+            Aqui vão “bala de prata” de CRO em formato de badges.
+          </p>
+        </div>
+
+        <div class="badge-row" aria-label="Diferenciais em formato de badges">
+          <div class="badge"><span aria-hidden="true">🧠</span><span>Curadoria para reduzir excesso de opções</span></div>
+          <div class="badge"><span aria-hidden="true">🔎</span><span>Informação clara (sem claims absolutos)</span></div>
+          <div class="badge"><span aria-hidden="true">🛡️</span><span>Confiança e transparência em cada etapa</span></div>
+          <div class="badge"><span aria-hidden="true">⚡</span><span>Checkout curto (placeholder de melhorias)</span></div>
+          <div class="badge"><span aria-hidden="true">💳</span><span>Pix/carteiras (placeholder de pagamento)</span></div>
+          <div class="badge"><span aria-hidden="true">📦</span><span>Entrega rápida (placeholder) + rastreio</span></div>
+        </div>
+
+        <div class="note" role="note">
+          <strong>Dica prática:</strong> se você ainda não tem Pix/carteiras, deixe o texto como “em breve” ou remova.
+          Promessa não cumprida derruba conversão e confiança.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) PLANOS E PREÇOS -->
+    <section id="planos" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+            </svg>
+            <span>Planos e preços</span>
+          </div>
+          <h2>Escolha seu jeito: avulso ou reposição</h2>
+          <p>
+            Mostre a alternativa de assinatura como “previsibilidade” (paz mental), não só desconto.
+            Use valores reais depois.
+          </p>
+        </div>
+
+        <div class="plans" aria-label="Opções de compra">
+          <article class="plan" aria-label="Compra avulsa">
+            <h3>Compra avulsa</h3>
+            <div class="price">
+              <strong>R$ XX,XX</strong>
+              <span>/ por kit (placeholder)</span>
+            </div>
+            <p style="margin:0;color:var(--muted);font-size:14px;">
+              Ideal se você quer testar ou precisa reabastecer agora.
+            </p>
+
+            <ul aria-label="Benefícios da compra avulsa">
+              <li class="li">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="var(--teal)" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                </svg>
+                <span>Entrega rápida (placeholder) e frete/prazo claros antes do pagamento.</span>
+              </li>
+              <li class="li">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="var(--teal)" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                </svg>
+                <span>Recompra fácil: repita o mesmo kit sem recomeçar a busca.</span>
+              </li>
+              <li class="li">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="var(--teal)" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                </svg>
+                <span>Pagamentos (placeholder): Pix / cartão / carteiras digitais.</span>
+              </li>
+            </ul>
+
+            <div style="margin-top:16px;">
+              <a class="btn btn-primary" href="#conversao" data-plan="avulso" data-scroll>Receba agora</a>
+            </div>
+          </article>
+
+          <article class="plan featured" aria-label="Assinatura de reposição">
+            <div class="ribbon">Mais paz mental</div>
+            <h3>Assinar reposição</h3>
+            <div class="price">
+              <strong>R$ XX,XX</strong>
+              <span>/ mês (placeholder)</span>
+            </div>
+            <p style="margin:0;color:var(--muted);font-size:14px;">
+              Ideal para não esquecer e não ficar sem o essencial.
+            </p>
+
+            <ul aria-label="Benefícios da assinatura">
+              <li class="li">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="var(--green)" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                </svg>
+                <span>Reposição programada: ajuste frequência conforme sua rotina.</span>
+              </li>
+              <li class="li">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="var(--green)" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                </svg>
+                <span>Pause/cancele quando quiser (placeholder) — você mantém o controle.</span>
+              </li>
+              <li class="li">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="var(--green)" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/>
+                </svg>
+                <span>Vantagens (placeholder): desconto, frete ou brinde — use apenas se for real.</span>
+              </li>
+            </ul>
+
+            <div style="margin-top:16px;">
+              <a class="btn btn-primary" href="#conversao" data-plan="assinatura" data-scroll>Assinar reposição</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) FAQ -->
+    <section id="faq" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm2.1-7.7l-.9 1c-.6.6-1 .9-1 2.2h-2v-.5c0-1.1.4-1.9 1.1-2.6l1.2-1.2c.3-.3.5-.8.5-1.2a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 1-.4 1.8-1.9 3.1z"/>
+            </svg>
+            <span>Perguntas frequentes</span>
+          </div>
+          <h2>Respostas rápidas (pra decidir com segurança)</h2>
+          <p>
+            O FAQ é um “fechador” de conversão. Aqui focamos nas fricções clássicas: alergias/reações, prazo, frete,
+            cancelamento, pagamento e políticas.
+          </p>
+        </div>
+
+        <div class="faq" aria-label="FAQ em acordeão">
+          <details>
+            <summary>
+              Como eu escolho o kit certo para meu pet?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Comece pela necessidade principal (higiene, prevenção, sensibilidade). Se houver histórico de alergias,
+              priorize opções específicas para pele sensível (placeholder) e, se necessário, consulte seu veterinário.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              E se meu pet tiver alergia ou reação?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Por segurança, leia atentamente a composição/indicações (placeholder) e faça a introdução gradual quando aplicável.
+              Se ocorrer reação, interrompa o uso e procure orientação profissional.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Quando vou ver frete e prazo de entrega?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Antes de pagar: você simula com CEP e já vê prazo/frete (placeholder). Transparência reduz abandono de carrinho.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Posso recomprar sem procurar tudo de novo?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Sim. A ideia é repetir o pedido em 1 clique (placeholder de funcionalidade). Se preferir, assine reposição
+              e ajuste a frequência quando quiser.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Como funciona a assinatura de reposição?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Você escolhe o kit e a frequência. Pode pausar, trocar itens ou cancelar (placeholder) com poucos cliques.
+              O objetivo é você não ficar sem o essencial.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Quais formas de pagamento vocês aceitam?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Placeholder comum de e-commerce: Pix, cartão e carteiras digitais. Edite conforme sua operação real
+              (prometer Pix sem ter Pix derruba confiança).
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Troca e devolução: como funciona?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Deixe regras claras e fáceis: prazos, condições e como solicitar (placeholder). Políticas transparentes
+              reduzem risco percebido.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Meus dados estão protegidos (LGPD)?
+              <span class="chev" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5l5-5z"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Você deve informar de forma simples: quais dados coleta, por quê, por quanto tempo e como pedir exclusão
+              (placeholder). Isso aumenta confiança e conformidade.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) GARANTIAS -->
+    <section id="garantias" class="below-fold">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 2l7 4v6c0 5-3 9-7 10c-4-1-7-5-7-10V6l7-4z"/>
+            </svg>
+            <span>Garantias e políticas</span>
+          </div>
+          <h2>Transparência que reduz o “medo de dar errado”</h2>
+          <p>
+            Em CRO, políticas claras fazem a pessoa sentir que tem “saída segura” — e isso aumenta a chance de compra.
+          </p>
+        </div>
+
+        <div class="policies" aria-label="Lista de garantias e políticas">
+          <div class="policy">
+            <div class="icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2l-3.5-3.5L4 14.2l5 5l11-11l-1.4-1.4z"/></svg>
+            </div>
+            <div>
+              <h3>Política de troca/devolução clara</h3>
+              <p>Explique prazos e condições em linguagem simples (placeholder). Sem letras miúdas.</p>
+            </div>
+          </div>
+
+          <div class="policy">
+            <div class="icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8V4l-8 8l8 8v-4h8V8z"/></svg>
+            </div>
+            <div>
+              <h3>Cancelamento fácil da assinatura (placeholder)</h3>
+              <p>Deixe explícito onde cancelar, pausar ou alterar frequência. Controle na mão do cliente.</p>
+            </div>
+          </div>
+
+          <div class="policy">
+            <div class="icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm2.1-7.7l-.9 1c-.6.6-1 .9-1 2.2h-2v-.5c0-1.1.4-1.9 1.1-2.6l1.2-1.2c.3-.3.5-.8.5-1.2a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 1-.4 1.8-1.9 3.1z"/></svg>
+            </div>
+            <div>
+              <h3>Suporte para escolha segura (placeholder)</h3>
+              <p>Canal de ajuda rápido (WhatsApp/chat/email). Ajuda humana diminui insegurança e abandono.</p>
+            </div>
+          </div>
+
+          <div class="policy">
+            <div class="icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l7 4v6c0 5-3 9-7 10c-4-1-7-5-7-10V6l7-4zm0 5a2 2 0 0 0-2 2v2H9v6h6v-6h-1V9a2 2 0 0 0-2-2z"/></svg>
+            </div>
+            <div>
+              <h3>LGPD e privacidade</h3>
+              <p>Explique o mínimo necessário e como o cliente pode gerenciar dados (placeholder).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) FORMULÁRIO / CTA -->
+    <section id="conversao" class="below-fold">
+      <div class="container">
+        <div class="form-wrap" aria-label="Formulário de conversão">
+          <div class="form-head">
+            <h2>Receba agora — sem complicação</h2>
+            <p>
+              Preencha para continuar. (Aqui simulamos um passo de “checkout curto” para ensino.
+              Na operação real, conecte ao seu checkout/pagamento.)
+            </p>
+          </div>
+
+          <form id="leadForm" novalidate>
+            <div class="field-row">
+              <label>Escolha seu plano</label>
+
+              <div class="plan-choices" role="radiogroup" aria-label="Seleção de plano">
+                <label class="choice">
+                  <input type="radio" name="plano" value="Compra avulsa" checked />
+                  <span>
+                    <strong>Compra avulsa</strong>
+                    <span>Para receber agora e testar com tranquilidade.</span>
+                  </span>
+                </label>
+
+                <label class="choice">
+                  <input type="radio" name="plano" value="Assinar reposição" />
+                  <span>
+                    <strong>Assinar reposição</strong>
+                    <span>Para não ficar sem o essencial (ajustar/pausar/cancelar — placeholder).</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="hint">
+                Dica CRO: pré-selecionar “avulso” reduz fricção inicial; destaque assinatura como “previsibilidade”.
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome" />
+            </div>
+
+            <div class="field-row">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+              <div class="hint">Usamos seu e-mail para confirmar o pedido e enviar atualizações. Sem spam (placeholder).</div>
+            </div>
+
+            <div class="field-row">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" />
+              <div class="hint">Opcional, mas ajuda no suporte e na entrega (placeholder).</div>
+            </div>
+
+            <div class="field-row">
+              <label for="categoria">O que você quer manter em dia?</label>
+              <select id="categoria" name="categoria">
+                <option value="Higiene">Higiene</option>
+                <option value="Prevenção">Prevenção</option>
+                <option value="Sensibilidade/Alergias">Sensibilidade / Alergias</option>
+                <option value="Recomendação rápida">Quero uma recomendação rápida</option>
+              </select>
+              <div class="hint">Quanto mais claro, mais fácil acertar a escolha (e reduzir devoluções).</div>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="lgpd" required />
+              <span>
+                <strong>Concordo com a política de privacidade (LGPD).</strong><br/>
+                Autorizo o uso dos meus dados para processar o pedido e melhorar minha experiência (placeholder).
+              </span>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" aria-label="Continuar para receber agora">
+                Receba agora <span aria-hidden="true">→</span>
+              </button>
+
+              <div class="safe-line" aria-label="Sinais de segurança e transparência no checkout">
+                <span class="pill"><span aria-hidden="true">🔒</span><span>Pagamento seguro (placeholder)</span></span>
+                <span class="pill"><span aria-hidden="true">⚡</span><span>Pix/carteiras (placeholder)</span></span>
+                <span class="pill"><span aria-hidden="true">📦</span><span>Frete/prazo sempre claros</span></span>
+              </div>
+
+              <div class="hint">
+                <strong>Microcopy anti-abandono:</strong> “Você verá frete e prazo antes de pagar” + “Políticas claras” + “Cancelar assinatura é simples (placeholder)”.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10) CTA FINAL -->
+    <section class="below-fold" aria-label="Chamada final">
+      <div class="container">
+        <div class="final-cta">
+          <h2>Cuide antes de virar problema</h2>
+          <p>
+            Se você tem rotina corrida, a Eden existe para tirar dúvida, reduzir risco e manter o cuidado em dia
+            com praticidade e transparência.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="#conversao" data-plan="avulso" data-scroll>Receba agora</a>
+            <a class="btn btn-secondary" href="#conversao" data-plan="assinatura" data-scroll>Assinar reposição</a>
+          </div>
+          <div class="microtrust">
+            <span class="chip"><span aria-hidden="true">✅</span><span>Escolha segura</span></span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Transparência</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Recompra fácil</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer" aria-hidden="true"></div>
+  </main>
+
+  <!-- 11) RODAPÉ -->
+  <footer aria-label="Rodapé com informações de confiança e conformidade">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Eden — Pet Care</h3>
+          <p>Produtos e cuidados para pets: higiene, prevenção, alimentação e reposição.</p>
+          <p style="margin-top:8px;">CNPJ (placeholder) • Endereço (placeholder)</p>
+        </div>
+
+        <div>
+          <h3>Contato</h3>
+          <p>E-mail: suporte@eden.com.br (placeholder)</p>
+          <p>WhatsApp: (00) 00000-0000 (placeholder)</p>
+          <p style="margin-top:8px;">Horário: seg–sex (placeholder)</p>
+        </div>
+
+        <div>
+          <h3>Políticas</h3>
+          <p><a href="#garantias">Troca e devolução</a></p>
+          <p><a href="#garantias">Assinatura: pausa/cancelamento</a></p>
+          <p><a href="#garantias">Privacidade e LGPD</a></p>
+          <p style="margin-top:8px;">© <span id="year"></span> Eden — Pet Care (placeholder)</p>
+        </div>
+      </div>
+
+      <div class="note" role="note" style="margin-top:24px;">
+        <strong>Observação:</strong> Este HTML é educacional e usa placeholders (frete, prazo, Pix, suporte e claims).
+        Antes de publicar, substitua pelos dados reais da sua operação.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra fixa no mobile -->
+  <div class="mobile-bar" aria-label="Barra fixa de conversão (mobile)">
+    <div class="inner">
+      <a class="btn btn-primary" href="#conversao" data-plan="avulso" data-scroll style="width:100%;">Receba agora</a>
+      <a class="btn btn-secondary" href="#conversao" data-plan="assinatura" data-scroll style="width:100%;">Assinar</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[data-plan], a[data-scroll], button[data-plan]');
+        if (!a) return;
+
+        var plan = a.getAttribute('data-plan');
+        if (plan) {
+          var radios = document.querySelectorAll('input[name="plano"]');
+          for (var i = 0; i < radios.length; i++) {
+            var val = radios[i].value.toLowerCase();
+            if (plan === 'assinatura' && val.indexOf('assinar') > -1) radios[i].checked = true;
+            if (plan === 'avulso' && val.indexOf('avulsa') > -1) radios[i].checked = true;
+          }
+        }
+      }, { passive: true });
+
+      var form = document.getElementById('leadForm');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nome = form.querySelector('#nome');
+          var email = form.querySelector('#email');
+          var lgpd = form.querySelector('input[name="lgpd"]');
+
+          if (!nome.value.trim()) { nome.focus(); alert('Por favor, informe seu nome.'); return; }
+          if (!email.value.trim()) { email.focus(); alert('Por favor, informe seu e-mail.'); return; }
+          if (!lgpd.checked) { lgpd.focus(); alert('Para continuar, confirme o consentimento LGPD.'); return; }
+
+          alert('Pronto! (Simulação) Agora você seguiria para o checkout/pagamento.\n\nDica: conecte este formulário ao seu checkout real ou a um endpoint seguro.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
